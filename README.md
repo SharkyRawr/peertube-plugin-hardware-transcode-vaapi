@@ -9,6 +9,8 @@ The plugin registers two video encoder profiles:
 - `VAAPI H264` (`h264_vaapi`)
 - `VAAPI H265` (`hevc_vaapi`)
 
+Both profiles set `-pix_fmt yuv420p`, a pixel format supported by VAAPI H264 and HEVC encoders.
+
 Both profiles use constrained variable bitrate (VBR):
 
 - target bitrate is set with `-b:v`
