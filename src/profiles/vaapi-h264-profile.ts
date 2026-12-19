@@ -8,6 +8,7 @@ export class VaapiH264Profile extends VaapiTranscodingProfile {
 
   protected buildVodOutputOptions(_params: EncoderOptionsBuilderParams, targetBitrate: number, streamSuffix: string, maxrateMultiplier: number): string[] {
     return [
+      `-pix_fmt:v${streamSuffix} yuv420p`,
       `-b:v${streamSuffix} ${targetBitrate}`,
       `-maxrate:v${streamSuffix} ${Math.floor(targetBitrate * maxrateMultiplier)}`,
       `-bufsize:v${streamSuffix} ${targetBitrate * 2}`
@@ -21,6 +22,7 @@ export class VaapiH264Profile extends VaapiTranscodingProfile {
       `-r:v${streamSuffix} ${fps}`,
       `-profile:v${streamSuffix} high`,
       `-level:v${streamSuffix} 3.1`,
+      `-pix_fmt:v${streamSuffix} yuv420p`,
       `-g:v${streamSuffix} ${fps * 2}`,
       `-b:v${streamSuffix} ${targetBitrate}`,
       `-maxrate:v${streamSuffix} ${Math.floor(targetBitrate * maxrateMultiplier)}`,

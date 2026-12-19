@@ -11,6 +11,7 @@ export class VaapiH265Profile extends VaapiTranscodingProfile {
 
     return [
       `-profile:v${streamSuffix} main`,
+      `-pix_fmt:v${streamSuffix} yuv420p`,
       `-g:v${streamSuffix} ${fps * 2}`,
       `-keyint_min:v${streamSuffix} ${fps * 2}`,
       `-bf:v${streamSuffix} 2`,
@@ -26,6 +27,7 @@ export class VaapiH265Profile extends VaapiTranscodingProfile {
     return [
       `-r:v${streamSuffix} ${fps}`,
       `-profile:v${streamSuffix} main`,
+      `-pix_fmt:v${streamSuffix} yuv420p`,
       `-g:v${streamSuffix} ${fps * 2}`,
       `-keyint_min:v${streamSuffix} ${fps * 2}`,
       `-bf:v${streamSuffix} 2`,
